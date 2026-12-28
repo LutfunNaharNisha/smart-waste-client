@@ -1,47 +1,315 @@
-# EcoCycle — Smart Waste Collection & Recycling (frontend)
+# ♻️ EcoCycle — Smart Waste Collection & Recycling Platform
 
-Next.js 16 (App Router, `src/`), TypeScript, Tailwind CSS, shadcn-style UI components,
-Framer Motion, Recharts, React Hook Form + Zod, Better Auth client.
+A modern, full-stack waste management and recycling platform that connects households and businesses with waste collection services. EcoCycle streamlines waste collection requests, pickup scheduling, online payments, waste sorting, and recycling management through an intelligent, role-based system.
 
-## Local development
+## 🌐 Live Application
 
-The backend must be running first (see `../smart-waste-server/README.md`).
+**Frontend:** [https://smart-waste-client-gray.vercel.app/](https://smart-waste-client-gray.vercel.app/)
+
+**Backend API:** [https://smart-waste-server-beta.vercel.app/](https://smart-waste-server-beta.vercel.app/)
+
+**Frontend Repository:** [GitHub](https://github.com/LutfunNaharNisha/smart-waste-client)
+
+**Backend Repository:** [GitHub](https://github.com/LutfunNaharNisha/smart-waste-server)
+
+---
+
+## 🔐 Admin Test Credentials
+
+Use the following credentials to access the EcoCycle Admin Dashboard:
+
+| Field        | Credentials          |
+| ------------ | -------------------- |
+| **Name**     | Lutfun Nahar Nisha   |
+| **Email**    | `admin@ecocycle.com` |
+| **Password** | `Admin123!`          |
+
+## **Note:** These credentials are provided for testing and evaluation purposes only.
+
+## 📖 Overview
+
+EcoCycle is designed to simplify waste collection and encourage responsible recycling through a centralized digital platform.
+
+The application supports three distinct user roles:
+
+- **Admin:** Manages the entire platform, including users, operators, waste categories, collection areas, requests, and business analytics.
+- **Operator:** Handles assigned collection requests, schedules pickups, records actual waste quantities, calculates collection fees through the backend workflow, and manages recycling records.
+- **Customer:** Requests waste collection, tracks collection progress, makes payments, and views collection and recycling history.
+
+The platform also integrates an AI-powered Waste Management Assistant to help users understand waste categories, recycling processes, and waste reduction practices.
+
+## ✨ Key Features
+
+### 🌍 Public Website
+
+- Modern, responsive landing page.
+- Dynamic waste categories fetched from the backend.
+- Waste management services overview.
+- Recycling awareness and educational content.
+- Information about the collection process.
+- Publicly accessible informational pages.
+
+### 🔐 Authentication & Authorization
+
+- Email and password authentication.
+- Google OAuth authentication.
+- Better Auth integration.
+- Role-based dashboard redirection.
+- Protected routes and role-based access control.
+- Secure session and JWT-based API authentication.
+
+### 👤 Customer Dashboard
+
+- Dashboard overview with collection statistics.
+- Submit waste collection requests.
+- Select multiple waste categories.
+- Provide estimated waste quantities and pickup information.
+- Track collection requests and their statuses.
+- View detailed collection information and progress timelines.
+- Cancel eligible collection requests.
+- View payment history and transaction details.
+- Manage profile information.
+
+### 🚚 Operator Dashboard
+
+- Overview of assigned collection requests.
+- Collection statistics and charts.
+- View assigned customer requests.
+- Schedule waste pickups.
+- Record actual collected waste quantities.
+- Upload collection proof images.
+- View automatically calculated final collection fees.
+- Record recyclable and non-recyclable waste quantities.
+- Manage recycling processing status.
+
+### 🛡️ Admin Dashboard
+
+- Platform-wide analytics and statistics.
+- Manage waste categories and pricing.
+- Manage operator accounts.
+- Manage collection areas.
+- Approve, reject, and assign collection requests.
+- Reassign operators when necessary.
+- Monitor collection and payment statuses.
+- View revenue, waste collection, and recycling statistics.
+
+### 💳 Payment Integration
+
+- Stripe payment gateway integration.
+- Secure payment session creation through the backend.
+- Payment result handling.
+- Transaction history.
+- Payment status tracking.
+- Support for failed and cancelled payment flows.
+
+### 🤖 AI Waste Management Assistant
+
+- Gemini AI integration.
+- Answer recycling-related questions.
+- Explain waste categories and accepted materials.
+- Suggest appropriate categories based on waste descriptions.
+- Guide customers through the collection process.
+- Provide waste reduction and recycling tips.
+
+### 🔔 Additional Features
+
+- In-app notifications.
+- Image uploads using ImageBB.
+- Form validation.
+- Search, sorting, filtering, and pagination.
+- Responsive layouts for mobile, tablet, and desktop.
+- Loading skeletons and error handling.
+- Custom 404, 500, and access-denied pages.
+
+---
+
+## 🛠️ Technology Stack
+
+| Category              | Technologies                        |
+| --------------------- | ----------------------------------- |
+| Framework             | Next.js (App Router)                |
+| Language              | TypeScript                          |
+| UI Components         | shadcn/ui                           |
+| Styling               | Tailwind CSS                        |
+| Animations            | Motion / Framer Motion              |
+| Authentication        | Better Auth                         |
+| Form Management       | React Hook Form                     |
+| Validation            | Zod                                 |
+| Charts                | Recharts                            |
+| Backend Communication | REST API                            |
+| Database              | MongoDB (through backend)           |
+| Payment               | Stripe                              |
+| AI                    | Google Gemini API (through backend) |
+| Image Hosting         | ImageBB                             |
+| Deployment            | Vercel                              |
+
+---
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Node.js (LTS recommended)
+- npm, Bun, or your project's configured package manager
+- Git
+
+### Installation
+
+**1. Clone the repository**
 
 ```bash
-cp .env.example .env.local   # NEXT_PUBLIC_API_URL=http://localhost:5000 (default)
-npm install
-npm run dev                  # http://localhost:3000
+git clone https://github.com/LutfunNaharNisha/smart-waste-client.git
 ```
 
-## How auth reaches the backend in production (important)
+**2. Navigate to the project directory**
 
-Browsers call **same-origin** paths, and the frontend proxies them to the backend:
+```bash
+cd smart-waste-client
+```
 
-- `/api/auth/*` → `<NEXT_PUBLIC_API_URL>/api/auth/*` (Better Auth cookies are first-party — this is what prevents the classic “login works locally, fails live” problem)
-- `/backend-api/*` → `<NEXT_PUBLIC_API_URL>/api/*` (API calls, cookie session + Bearer JWT bridge)
+**3. Install dependencies**
 
-Implemented in `src/proxy.ts` (Next.js 16 proxy convention, runtime) with matching rewrites in `next.config.ts` as fallback.
-Note: config rewrites are baked at **build** time, so `NEXT_PUBLIC_API_URL` must be set
-before the Vercel build (the proxy reads it at runtime as a safety net).
+```bash
+npm install
+```
 
-## Deploy on Vercel (separate project, root = this folder)
+**4. Configure environment variables**
 
-Environment variables:
+Create a `.env.local` file in the project root.
 
-| Variable | Value |
-| --- | --- |
-| `NEXT_PUBLIC_API_URL` | Deployed backend origin, no trailing slash, e.g. `https://smart-waste-server.vercel.app` |
-| `NEXT_PUBLIC_API_MODE` | `proxy` (default/recommended) or `direct` |
+```env
+# Backend API
+NEXT_PUBLIC_API_URL=https://smart-waste-server-beta.vercel.app
 
-Deploy order: backend first → set this project's `NEXT_PUBLIC_API_URL` → deploy frontend →
-put the frontend URL into the backend's `CLIENT_URL`/`BETTER_AUTH_URL` and redeploy the backend.
+# Better Auth
+NEXT_PUBLIC_BETTER_AUTH_URL=https://smart-waste-server-beta.vercel.app
+```
 
-## Routes
+Use the exact variable names expected by the application. Never expose private authentication secrets or API keys through `NEXT_PUBLIC_` variables.
 
-- Public: `/`, `/about`, `/services`, `/waste-categories`, `/login`, `/register`, `/privacy`, `/terms`
-- Customer: `/dashboard`, `/dashboard/request-pickup`, `/dashboard/requests/[id]`, `/dashboard/payments`, `/dashboard/profile`
-- Operator: `/operator/dashboard`, `/operator/requests/[id]`, `/operator/recycling`
-- Admin: `/admin/dashboard`, `/admin/categories`, `/admin/operators`, `/admin/areas`, `/admin/recycling-centers`, `/admin/requests/[id]`, `/admin/payments`
+**5. Start the development server**
 
-Redirects after login are role-based (customer → `/dashboard`, operator → `/operator/dashboard`,
-admin → `/admin/dashboard`). The floating “Ask Eco” assistant is available on every page.
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## 📁 Project Structure
+
+The following is a representative structure. Refer to the actual repository for the complete implementation.
+
+```text
+smart-waste-client/
+├── public/
+│   ├── images/
+│   ├── icons/
+│   └── favicon.ico
+│
+├── src/
+│   ├── app/
+│   │   ├── (public)/
+│   │   ├── (auth)/
+│   │   ├── dashboard/
+│   │   ├── operator/
+│   │   ├── admin/
+│   │   └── api/
+│   │
+│   ├── components/
+│   │   ├── ui/
+│   │   ├── shared/
+│   │   ├── dashboard/
+│   │   └── forms/
+│   │
+│   ├── hooks/
+│   ├── lib/
+│   ├── services/
+│   ├── providers/
+│   ├── types/
+│   └── utils/
+│
+├── .env.example
+├── package.json
+├── tsconfig.json
+└── README.md
+```
+
+---
+
+## 🔌 Backend Integration
+
+EcoCycle uses a separately deployed Express.js backend for business logic, database operations, payment processing, and AI integration.
+
+**Production Backend:**
+
+[https://smart-waste-server-beta.vercel.app/](https://smart-waste-server-beta.vercel.app/)
+
+The frontend communicates with the backend through REST API requests.
+
+Protected requests use:
+
+```http
+Authorization: Bearer <token>
+```
+
+The backend verifies authentication tokens and checks user permissions before processing protected operations.
+
+---
+
+## 🔄 Collection Workflow
+
+```mermaid
+flowchart TD
+    A[Customer Submits Request] --> B[Admin Reviews Request]
+    B --> C{Approved?}
+    C -->|No| D[Request Rejected]
+    C -->|Yes| E[Operator Assigned]
+    E --> F[Operator Schedules Pickup]
+    F --> G[Waste Collection]
+    G --> H[Actual Weight Recorded]
+    H --> I[Backend Calculates Final Fee]
+    I --> J[Customer Makes Payment]
+    J --> K{Payment Verified?}
+    K -->|No| J
+    K -->|Yes| L[Waste Sorting and Recycling]
+    L --> M[Request Completed]
+```
+
+---
+
+## 🚀 Deployment
+
+The frontend is deployed on **Vercel**.
+
+Production deployment:
+
+[https://smart-waste-client-gray.vercel.app/](https://smart-waste-client-gray.vercel.app/)
+
+For deployment:
+
+1. Import the frontend repository into Vercel.
+2. Configure the project root directory.
+3. Add the required production environment variables.
+4. Configure the backend API URL.
+5. Deploy the application.
+
+Ensure the production frontend URL is allowed by the backend's CORS configuration.
+
+---
+
+## 🔗 Related Repository
+
+| Repository | Link                                                                         |
+| ---------- | ---------------------------------------------------------------------------- |
+| Frontend   | [smart-waste-client](https://github.com/LutfunNaharNisha/smart-waste-client) |
+| Backend    | [smart-waste-server](https://github.com/LutfunNaharNisha/smart-waste-server) |
+
+---
+
+## 🌱 Project Goal
+
+EcoCycle aims to encourage responsible waste disposal, improve waste collection efficiency, promote recycling awareness, and create a more sustainable environment through technology.
