@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="EcoCycle collection illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e5233"/><stop offset="1" stop-color="#082e22"/></linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bef264"/><stop offset="1" stop-color="#84cc16"/></linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <circle cx="980" cy="150" r="110" fill="#a3e635" opacity=".18"/>
+  <circle cx="140" cy="760" r="180" fill="#22c55e" opacity=".14"/>
+  <path d="M0 700 Q300 620 600 690 T1200 660 V900 H0 Z" fill="#041f17" opacity=".55"/>
+  <path d="M0 740 Q340 670 700 730 T1200 720 V900 H0 Z" fill="#f6f8f2" opacity=".10"/>
+  <!-- route -->
+  <path d="M90 600 C300 520 430 640 620 560 S 950 480 1080 540" fill="none" stroke="#a3e635" stroke-width="7" stroke-dasharray="3 22" stroke-linecap="round"/>
+  <!-- bins -->
+  <g>
+    <rect x="150" y="500" width="92" height="130" rx="14" fill="#16a34a"/><rect x="138" y="478" width="116" height="26" rx="10" fill="#bbf7d0"/>
+    <text x="196" y="575" font-family="Arial" font-size="30" font-weight="bold" fill="#052e16" text-anchor="middle">♻</text>
+    <rect x="262" y="500" width="92" height="130" rx="14" fill="#facc15"/><rect x="250" y="478" width="116" height="26" rx="10" fill="#fef9c3"/>
+    <text x="308" y="575" font-family="Arial" font-size="24" font-weight="bold" fill="#713f12" text-anchor="middle">PAPER</text>
+    <rect x="374" y="500" width="92" height="130" rx="14" fill="#38bdf8"/><rect x="362" y="478" width="116" height="26" rx="10" fill="#e0f2fe"/>
+    <text x="420" y="575" font-family="Arial" font-size="24" font-weight="bold" fill="#082f49" text-anchor="middle">GLASS</text>
+  </g>
+  <!-- truck -->
+  <g>
+    <rect x="540" y="430" width="420" height="190" rx="26" fill="#f6f8f2"/>
+    <rect x="540" y="430" width="420" height="190" rx="26" fill="none" stroke="#14532d" stroke-width="8"/>
+    <path d="M960 480 L1045 540 V620 H960 Z" fill="url(#lime)" stroke="#14532d" stroke-width="8" stroke-linejoin="round"/>
+    <rect x="985" y="505" width="52" height="42" rx="8" fill="#0e5233"/>
+    <text x="750" y="515" font-family="Arial" font-size="42" font-weight="bold" fill="#0b3d2e" text-anchor="middle">EcoCycle</text>
+    <text x="750" y="558" font-family="Arial" font-size="22" fill="#276c46" text-anchor="middle">SORT • COLLECT • RECYCLE</text>
+    <circle cx="630" cy="640" r="42" fill="#052e16"/><circle cx="630" cy="640" r="18" fill="#a3e635"/>
+    <circle cx="880" cy="640" r="42" fill="#052e16"/><circle cx="880" cy="640" r="18" fill="#a3e635"/>
+    <circle cx="1000" cy="640" r="42" fill="#052e16"/><circle cx="1000" cy="640" r="18" fill="#a3e635"/>
+  </g>
+  <!-- leaf badge -->
+  <g>
+    <circle cx="1030" cy="200" r="86" fill="url(#lime)"/>
+    <path d="M1030 150c26 22 40 38 40 58a40 40 0 1 1-80 0c0-20 14-36 40-58z" fill="#0b3d2e"/>
+  </g>
+  <text x="90" y="150" font-family="Arial" font-size="34" font-weight="bold" fill="#ffffff">Your waste,</text>
+  <text x="90" y="195" font-family="Arial" font-size="34" font-weight="bold" fill="#a3e635">honestly recycled.</text>
+</svg>
