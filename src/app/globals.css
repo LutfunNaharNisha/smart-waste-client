@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 90 20% 97%;
+    --foreground: 154 41% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 154 41% 10%;
+    --primary: 152 58% 18%;
+    --primary-foreground: 0 0% 100%;
+    --muted: 100 18% 94%;
+    --muted-foreground: 150 12% 38%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 120 16% 88%;
+    --input: 120 16% 86%;
+    --ring: 142 72% 35%;
+    --radius: 0.9rem;
+  }
+  .dark {
+    --background: 154 32% 7%;
+    --foreground: 120 18% 92%;
+    --card: 152 28% 11%;
+    --card-foreground: 120 18% 92%;
+    --primary: 142 55% 42%;
+    --primary-foreground: 0 0% 100%;
+    --muted: 152 18% 16%;
+    --muted-foreground: 120 10% 68%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 140 14% 22%;
+    --input: 140 14% 27%;
+    --ring: 142 72% 45%;
+    color-scheme: dark;
+  }
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: #a3e635;
+    color: #082e22;
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/*
+ * Dark-mode harmonisation for hard-coded light utility classes used across pages.
+ * Variable-driven classes (bg-card, text-foreground, border-border, muted…) adapt
+ * automatically via the .dark variables above; these rules map the remaining
+ * literal light surfaces/text (bg-white panels, forest-950 headings, pale tints,
+ * red/emerald/amber alerts) to readable dark equivalents. Intentionally-dark
+ * surfaces (forest-800/900/950 hero, footer, sidebar) are untouched.
+ */
+.dark .bg-white {
+  background-color: hsl(var(--card));
+}
+.dark .bg-paper {
+  background-color: hsl(var(--background));
+}
+.dark .bg-paper\/90 {
+  background-color: hsl(var(--background) / 0.92);
+}
+.dark .bg-forest-50 {
+  background-color: rgba(34, 197, 94, 0.1);
+}
+.dark .bg-forest-50\/50,
+.dark .bg-forest-50\/60,
+.dark .bg-forest-50\/70 {
+  background-color: rgba(34, 197, 94, 0.08);
+}
+.dark .bg-forest-100 {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+.dark .bg-forest-100\/80 {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+.dark .bg-leaf-soft {
+  background-color: rgba(34, 197, 94, 0.18);
+}
+.dark .hover\:bg-forest-50:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+.dark .text-forest-950 {
+  color: #e9f5ee;
+}
+.dark .text-forest-900 {
+  color: #d9ecdf;
+}
+.dark .text-forest-800 {
+  color: #a9d8b6;
+}
+.dark .text-forest-700 {
+  color: #8fd0a2;
+}
+.dark .text-forest-600 {
+  color: #7cc48f;
+}
+.dark .text-leaf {
+  color: #4ade80;
+}
+.dark .border-forest-100 {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.dark .border-forest-200 {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.dark .ring-forest-50 {
+  --tw-ring-color: rgba(255, 255, 255, 0.1);
+}
+.dark .ring-forest-700 {
+  --tw-ring-color: #4ade80;
+}
+.dark .ring-forest-800 {
+  --tw-ring-color: #a3e635;
+}
+.dark .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.12);
+}
+.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.12);
+}
+.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.13);
+}
+.dark .text-red-700 {
+  color: #fca5a5;
+}
+.dark .text-red-800 {
+  color: #fecaca;
+}
+.dark .text-amber-700 {
+  color: #fcd34d;
+}
+.dark .text-amber-800 {
+  color: #fde68a;
+}
+.dark .text-emerald-700 {
+  color: #34d399;
+}
+.dark .text-emerald-800,
+.dark .text-emerald-900 {
+  color: #6ee7b7;
+}
+.dark .ring-red-100 {
+  --tw-ring-color: rgba(239, 68, 68, 0.3);
+}
+.dark .ring-emerald-100 {
+  --tw-ring-color: rgba(16, 185, 129, 0.3);
+}
+.dark .bg-zinc-100,
+.dark .bg-zinc-200 {
+  background-color: rgba(255, 255, 255, 0.09);
+}
+.dark .text-zinc-700 {
+  color: #d4d4d8;
+}
+.dark .text-zinc-600 {
+  color: #a1a1aa;
+}
+.dark .ring-zinc-200 {
+  --tw-ring-color: rgba(255, 255, 255, 0.16);
+}
+/* Text on lime surfaces must stay dark in both themes (accent buttons, active nav, badges). */
+.dark .bg-lime.text-forest-950,
+.dark .bg-lime .text-forest-950 {
+  color: #082e22;
+}
